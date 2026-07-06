@@ -1,0 +1,2 @@
+[console_scripts]
+sb = security_bastard.cli:main

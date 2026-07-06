@@ -1,0 +1,35 @@
+# Security Bastard runtime policy.
+# Deadline day-counts are the tunable parameter of ADR 0014 — the fixed
+# tier-table *structure* is the decision, these numbers are starting values
+# to be tuned during Shadow Mode / Pilot Scope.
+
+[deadlines]
+critical = 14
+high = 30
+medium = 60
+low = 90
+
+[snooze]              # ADR 0004: self-service, bounded, logged; low/medium only
+allowed_tiers = ["low", "medium"]
+max_count = 3
+max_days_each = 14
+
+[extension]           # ADR 0004: high/critical only, approver outside owner chain
+allowed_tiers = ["high", "critical"]
+max_days_each = 30
+approvers = ["security-team", "risk-acceptance"]
+
+[breaker]             # ADR 0008 / 0013
+window_minutes = 60
+max_remediations = 10
+max_execution_failures = 3
+
+[drift]              # ADR 0017: recurrence after remediation = revert, short clock
+revert_deadline_days = 2
+
+[reminders]
+fractions = [0.5, 0.9]
+
+[notify]
+security_channel = "#security-bastard-ops"
+# fail_channels = ["chat"]   # dev/test: simulate channel outages

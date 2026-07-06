@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.0",
+  "submission_id": "manual-2026-07-01-sonarqube-subtitles-001",
+  "submitted_at": "2026-07-01T20:00:00Z",
+  "submitter": { "id": "ahaslach@coursera.org", "kind": "manual" },
+  "kind": "finding",
+  "payload": {
+    "finding_type": "sonarqube.sast-critical",
+    "source": {
+      "id": "sonarqube",
+      "native_finding_id": "AZ7R17tIV3z-HiUPFt9S",
+      "url": "https://sonarcloud.io/project/issues?id=webedx-spark_subtitles-jobs"
+    },
+    "resource": {
+      "type": "sonarqube.file",
+      "id": "webedx-spark_subtitles-jobs:src/main/java/org/coursera/subtitles/managers/VideoTranscriptionManagerImpl.java",
+      "display_name": "VideoTranscriptionManagerImpl.java (subtitles-jobs)",
+      "metadata": { "rule": "java:S5443", "line": 178 }
+    },
+    "native_severity": { "scheme": "sonarqube", "value": "CRITICAL" },
+    "evidence": {
+      "summary": "Make sure publicly writable directories are used safely here.",
+      "url": "https://sonarcloud.io/project/issues?id=webedx-spark_subtitles-jobs&open=AZ7R17tIV3z-HiUPFt9S"
+    },
+    "ownership_hint": { "owner_id": "elin@coursera.org", "kind": "individual" },
+    "detected_at": "2026-06-16T19:04:56Z"
+  }
+}

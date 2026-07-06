@@ -1,0 +1,8 @@
+
+[api]
+fastapi
+uvicorn
+
+[dev]
+pytest
+httpx

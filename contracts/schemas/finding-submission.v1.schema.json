@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-bastard.coursera.org/contracts/finding-submission.v1.schema.json",
+  "title": "Security Bastard Ingestion Contract — Finding Submission v1",
+  "type": "object",
+  "required": ["finding_type", "source", "resource", "native_severity", "evidence", "detected_at"],
+  "properties": {
+    "finding_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Key of a registered, security-team-approved Finding Type. Unknown types are rejected."
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "native_finding_id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "native_finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The Finding's stable identifier inside the Source; used for dedup and resolution-signal correlation."
+        },
+        "url": { "type": "string" }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string" },
+        "metadata": { "type": "object" },
+        "definition": {
+          "type": "object",
+          "required": ["managed_by"],
+          "properties": {
+            "managed_by": {
+              "type": "string",
+              "description": "How the resource is materialized. Known IaC values: terraform, cloudformation, cdk, pulumi, helm. Use 'none' for hand-created resources, 'unknown' if unsure."
+            },
+            "repo": { "type": "string" },
+            "path": { "type": "string" },
+            "url": { "type": "string" }
+          },
+          "description": "IaC-managed resources must be remediated at the definition, not just the live instance (ADR 0017)."
+        }
+      }
+    },
+    "native_severity": {
+      "type": "object",
+      "required": ["scheme", "value"],
+      "properties": {
+        "scheme": { "enum": ["cvss_v3", "cvss_v4", "sonarqube", "tier"] },
+        "value": { "type": ["string", "number"] }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["summary"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "ownership_hint": {
+      "type": "object",
+      "required": ["owner_id"],
+      "properties": {
+        "owner_id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["team", "individual"] }
+      },
+      "description": "The Source's own ownership claim. Never authoritative; recorded and used only for deconfliction."
+    },
+    "detected_at": { "type": "string", "format": "date-time" }
+  }
+}

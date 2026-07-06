@@ -1,0 +1,33 @@
+# SonarQube SAST security issues (the Source we can actually query today).
+# Severity normalizes from SonarQube's native scale (ADR 0010 default path).
+# Remediation is a PR quarantining/fixing the flagged code path — opened at
+# Finding creation so the Owner can resolve by merging early (ADR 0006).
+
+key = "sonarqube.sast-critical"
+title = "SonarQube high/blocker security issue"
+description = """
+SonarQube flagged a security issue in this file. Fix it (or merge the
+remediation PR) before the deadline.
+"""
+source_id = "sonarqube"
+resource_type = "sonarqube.file"
+
+[severity]
+schemes = ["sonarqube"]   # normalize; no override
+
+[remediation]
+primitive = "deactivation"
+mechanism = "remediation_pr"
+executor = "log.remediation_pr"
+params = { strategy = "quarantine the flagged code path behind a disabled flag" }
+
+[resolution]
+required_checks = ["source_poll"]
+
+[launch]
+state = "shadow"
+
+[governance]
+proposed_by = "ahaslach@coursera.org"
+approved_by = "security-team"
+approved_at = "2026-07-01"

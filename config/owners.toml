@@ -1,0 +1,36 @@
+# Static owner rules — the dev/test stand-in for production per-resource-type
+# resolvers (tags, CODEOWNERS, service catalog). First matching rule wins;
+# no match means NO confident owner, which blocks enforcement (ADR 0003).
+
+[[rule]]
+resource_type = "sonarqube.file"
+pattern = "webedx-spark_subtitles-jobs:*"
+[rule.owner]
+id = "team-media"
+kind = "team"
+chat_channel = "#team-media-alerts"
+escalation_contact = "media-eng-manager@coursera.org"
+
+[[rule]]
+resource_type = "sonarqube.file"
+pattern = "webedx-spark_course-builder-library:*"
+[rule.owner]
+id = "team-course-builder"
+kind = "team"
+chat_channel = "#course-builder-alerts"
+
+[[rule]]
+resource_type = "aws.lambda.function"
+pattern = "arn:aws:lambda:*:function:subtitles-*"
+[rule.owner]
+id = "team-media"
+kind = "team"
+chat_channel = "#team-media-alerts"
+
+[[rule]]
+resource_type = "repo.dependency"
+pattern = "github.com/coursera/*"
+[rule.owner]
+id = "team-platform"
+kind = "team"
+chat_channel = "#platform-alerts"

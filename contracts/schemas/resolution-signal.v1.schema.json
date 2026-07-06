@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-bastard.coursera.org/contracts/resolution-signal.v1.schema.json",
+  "title": "Security Bastard Ingestion Contract — Resolution Signal v1",
+  "type": "object",
+  "required": ["finding_ref", "check_kind", "result", "observed_at"],
+  "properties": {
+    "finding_ref": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["finding_id"],
+          "properties": { "finding_id": { "type": "string", "pattern": "^SB-[0-9a-f]+$" } }
+        },
+        {
+          "required": ["finding_type", "resource_id", "native_finding_id"],
+          "properties": {
+            "finding_type": { "type": "string", "minLength": 1 },
+            "resource_id": { "type": "string", "minLength": 1 },
+            "native_finding_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "check_kind": { "enum": ["source_poll", "source_event", "rescan"] },
+    "result": { "enum": ["resolved", "still_open"] },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    }
+  }
+}

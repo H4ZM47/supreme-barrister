@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0",
+  "submission_id": "manual-2026-07-01-resolution-subtitles-001",
+  "submitted_at": "2026-07-05T09:00:00Z",
+  "submitter": { "id": "ahaslach@coursera.org", "kind": "manual" },
+  "kind": "resolution_signal",
+  "payload": {
+    "finding_ref": {
+      "finding_type": "sonarqube.sast-critical",
+      "resource_id": "webedx-spark_subtitles-jobs:src/main/java/org/coursera/subtitles/managers/VideoTranscriptionManagerImpl.java",
+      "native_finding_id": "AZ7R17tIV3z-HiUPFt9S"
+    },
+    "check_kind": "source_poll",
+    "result": "resolved",
+    "observed_at": "2026-07-05T08:55:00Z",
+    "evidence": {
+      "summary": "Issue AZ7R17tIV3z-HiUPFt9S absent from latest SonarQube analysis of main."
+    }
+  }
+}

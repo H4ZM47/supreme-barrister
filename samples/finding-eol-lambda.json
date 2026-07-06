@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0",
+  "submission_id": "manual-2026-07-01-eol-lambda-001",
+  "submitted_at": "2026-07-01T20:05:00Z",
+  "submitter": { "id": "ahaslach@coursera.org", "kind": "manual" },
+  "kind": "finding",
+  "payload": {
+    "finding_type": "aws.lambda-eol-runtime",
+    "source": {
+      "id": "cloud-posture",
+      "native_finding_id": "lambda-eol-subtitles-transcode-python38"
+    },
+    "resource": {
+      "type": "aws.lambda.function",
+      "id": "arn:aws:lambda:us-east-1:000000000000:function:subtitles-transcode",
+      "display_name": "subtitles-transcode (python3.8)",
+      "metadata": { "runtime": "python3.8", "eol_date": "2024-10-14" },
+      "definition": {
+        "managed_by": "terraform",
+        "repo": "github.com/coursera/infra-live",
+        "path": "services/subtitles/lambda.tf"
+      }
+    },
+    "native_severity": { "scheme": "tier", "value": "medium" },
+    "evidence": {
+      "summary": "Lambda runtime python3.8 reached end-of-life 2024-10-14; no security patches."
+    },
+    "detected_at": "2026-06-28T08:00:00Z"
+  }
+}

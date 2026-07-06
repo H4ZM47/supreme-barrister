@@ -1,0 +1,25 @@
+{
+  "contract_version": "1.0",
+  "submission_id": "manual-2026-07-01-sca-dep-001",
+  "submitted_at": "2026-07-01T20:10:00Z",
+  "submitter": { "id": "ahaslach@coursera.org", "kind": "manual" },
+  "kind": "finding",
+  "payload": {
+    "finding_type": "sca.reachable-critical-dependency",
+    "source": {
+      "id": "sca",
+      "native_finding_id": "CVE-2025-99999-commons-text"
+    },
+    "resource": {
+      "type": "repo.dependency",
+      "id": "github.com/coursera/example-service//pom.xml#org.apache.commons:commons-text",
+      "display_name": "commons-text in example-service",
+      "metadata": { "cve": "CVE-2025-99999", "reachable_via": "TemplateRenderer.render" }
+    },
+    "native_severity": { "scheme": "cvss_v3", "value": 9.8 },
+    "evidence": {
+      "summary": "Critical RCE in commons-text; call path from TemplateRenderer.render is reachable."
+    },
+    "detected_at": "2026-06-30T12:00:00Z"
+  }
+}

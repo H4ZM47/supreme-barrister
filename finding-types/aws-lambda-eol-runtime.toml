@@ -1,0 +1,36 @@
+# The PRD's first example: EOL Lambda runtime.
+# Deactivation (reversible, ADR 0002) via direct mutation, scoped to exactly
+# "set this function's concurrency to 0" — never broader (ADR 0006).
+# definition_executor: most Lambdas are IaC-managed; the live mutation is
+# paired with a deploy-config change or the next apply reverts it (ADR 0017).
+
+key = "aws.lambda-eol-runtime"
+title = "Lambda function on end-of-life runtime"
+description = """
+This Lambda function uses an end-of-life runtime. To keep it running,
+migrate to a supported runtime before the deadline; otherwise it will be
+deactivated (reserved concurrency set to 0).
+"""
+source_id = "cloud-posture"
+resource_type = "aws.lambda.function"
+
+[severity]
+override = "medium"   # ADR 0010: deliberate policy call for this class of problem
+
+[remediation]
+primitive = "deactivation"
+mechanism = "direct_mutation"
+executor = "log.direct_mutation"
+definition_executor = "log.remediation_pr"
+params = { action = "set_reserved_concurrency_zero" }
+
+[resolution]
+required_checks = ["source_poll"]
+
+[launch]
+state = "shadow"      # ADR 0012: every type starts here
+
+[governance]
+proposed_by = "ahaslach@coursera.org"
+approved_by = "security-team"
+approved_at = "2026-07-01"

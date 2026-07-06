@@ -1,0 +1,42 @@
+# The PRD's second example: reachable critical dependency vulnerability.
+# The one Deletion-primitive seed type — justification required (ADR 0002).
+# Requires TWO corroborating resolution checks before remediation is called
+# off, because "reachable" is a judgment-prone analysis (Question 3).
+# NOTE: no Source currently feeds this (SonarQube SCA needs Advanced Security);
+# it ships shadow-state as the target shape for whatever SCA tool lands.
+
+key = "sca.reachable-critical-dependency"
+title = "Reachable critical dependency vulnerability"
+description = """
+This dependency has a critical vulnerability and static analysis shows the
+code path is reachable. Upgrade or remove it before the deadline; otherwise
+the dependency will be removed from the project (remediation PR auto-merges).
+"""
+source_id = "sca"
+resource_type = "repo.dependency"
+
+[severity]
+override = "critical"
+
+[remediation]
+primitive = "deletion"
+mechanism = "remediation_pr"
+executor = "log.remediation_pr"
+params = { strategy = "remove the vulnerable dependency from the manifest" }
+deletion_justification = """
+A reachable critical CVE is active attack surface; a disabled-but-present
+dependency is still resolvable and re-enableable by accident. Removal via a
+reviewable PR keeps the change reversible through git history while making
+the default state safe (ADR 0002 trade-off explicitly accepted).
+"""
+
+[resolution]
+required_checks = ["source_poll", "rescan"]
+
+[launch]
+state = "shadow"
+
+[governance]
+proposed_by = "ahaslach@coursera.org"
+approved_by = "security-team"
+approved_at = "2026-07-01"
